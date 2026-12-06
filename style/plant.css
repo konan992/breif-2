@@ -1,0 +1,144 @@
+@font-face {
+    font-family: "ok";
+    src: url("../fonts/ok.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.black {
+    display:flex;
+    align-items:baseline;
+    padding: 12px 28px;
+}
+
+.logo {
+    height: 77px;
+    width: auto;
+    display: flex;
+}
+
+.un {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+}
+
+.un a {
+    text-decoration: none;
+    font-weight:bold; /*met le lien en gras*/
+    margin-left: 15px;
+    color: rgb(0, 0, 0);/*fais un melange de couleur rouge , verteet bleue*/
+}
+
+.un a:hover {
+    color: #ff0707;
+}
+
+.ck {
+    max-width: 1500px;/*mettre le c4 L ou c*/
+    margin:  0px;
+    padding: 50px;
+}
+
+h1 {
+    font-family: "ok", Arial, sans-serif;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.fiche-etape {
+    display: flex;
+    gap: 85px;
+    align-items:center;
+    background: #f8f4f4;
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.50);
+    scroll-margin-top: 2px;
+}
+
+/* Conteneur image (dessous) + vidéo (dessus au survol) */
+.media-etape {
+    position: relative;
+    width: 225px;/* la distace entre le texte et l'iamge*/
+    height: 130px;/* juster l'image dans le carre*/
+    flex-shrink: 0;
+    cursor:pointer;/*je dois bien comprendre son principe*/
+}
+
+.media-etape img {
+    position: relative;
+    z-index: 1; /*le nommbre pour dis c'est lui on voit en premier et suite*/
+    width: 180px;/*lon*/
+    height: 130px; /*la*/
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+.media-etape .video-etape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 255px;
+    height: 148px;
+    object-fit: cover; /* selon googel elle agit comme les cover de musique en gros elle doit s'adapter*/
+    border-radius: 16px;
+    opacity: 0;
+    transform: translate(0, 0) scale(0.95); /*scale permet de retraicis*/
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    pointer-events: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* Au survol : la vidéo passe au-dessus et l'image reste en dessous */
+.media-etape.is-playing img {
+    z-index: 1;
+    transform: translate(-12px, 10px) scale(0.96);
+    opacity: 0.75;
+}
+
+.media-etape.is-playing .video-etape {
+    z-index: 2;
+    opacity: 1;
+    transform: translate(24px, -16px) scale(1.05);
+}
+
+.fiche-contenu {
+    position: relative;
+    z-index: 3;
+}
+
+.fiche-duree {
+    display: inline-block;
+    font-size: 0.85rem;
+    background: #dcfce7;
+    color: #166534;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin: 6px 0 10px;
+}
+
+footer {
+    background-color: #d73d09;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 0px;
+}
